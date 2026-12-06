@@ -6,6 +6,19 @@
 <title>TURVANO — Construction Draw Verification Software for Lenders</title>
 <meta name="description" content="Construction draw verification software for private lenders: renovation photo evidence reviewed against the scope of work. Lender-engaged only; not offered to the general public. Developed by Turvano, Inc. (Delaware). Founder &amp; CEO: Aleksei Ivanov.">
 <link rel="canonical" href="https://turvano.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#14284B">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://turvano.com/">
+<meta property="og:site_name" content="TURVANO">
+<meta property="og:title" content="TURVANO — Construction Draw Verification Software for Lenders">
+<meta property="og:description" content="Construction draw verification software for private lenders.">
+<meta property="og:image" content="https://turvano.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TURVANO — Construction draw verification software for private lenders.">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,10 +55,12 @@
 }
 </script>
 <style>
-  /* WP-BRAND-NAVY-V1 (checklist 969): the TURVANO app's own colours, one brand with the app. */
-  :root { --page:#F3F5F9; --ink:#111827; --muted:#4A5568; --navy:#14284B; --line:#DCE2EC; }
+  /* WP-BRAND-NAVY-V1 (checklist 969): the TURVANO app's own colours, one brand with the app.
+     06.12.2026: full-width company layout; texts unchanged (founder task via Claude Fable 5). */
+  :root { --page:#F3F5F9; --ink:#111827; --muted:#4A5568; --navy:#14284B; --line:#DCE2EC; --wrap:1120px; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { min-height:100%; }
+  html { scroll-behavior:smooth; scroll-padding-top:88px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   body {
     /* The "protected sheet": fine wavy lines with the micro-text TURVANO · SHA-256,
        the same tile as the app's wallpaper (shown at half its pixel size). */
@@ -53,97 +68,200 @@
     background-size: 240px 84px;
     color: var(--ink);
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.6;
   }
-  /* Header like modern product sites: the mark on the left, the account entry in the corner. */
-  header.top { background: #FFFFFF; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-  header.top .bar { max-width: 1040px; margin: 0 auto; padding: 14px 24px; display:flex; align-items:center; justify-content:space-between; gap: 16px; }
-  .logo { width: 190px; max-width: 48vw; color: var(--navy); display:block; }
-  .account { display:flex; flex-direction:column; align-items:flex-end; gap: 4px; }
-  /* The web cabinet entry. DISABLED during device testing (founder, 27.11.2026): no link, so
-     nobody can start a sign-up from the public site yet. To open it at launch: give the element
-     href="https://app.turvano.com/sign-in", drop aria-disabled and the "is-off" class, delete .soon. */
-  .signin { display:inline-flex; align-items:center; height: 40px; padding: 0 18px; border-radius: 10px;
-    border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 15px; border-bottom-width: 1.5px; }
-  .signin.is-off { opacity: .45; cursor: not-allowed; pointer-events: none; }
-  .soon { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
-  main { max-width: 720px; margin: 40px auto 56px; background: #FFFFFF; border: 1px solid var(--line);
-    border-radius: 16px; padding: 48px 44px; box-shadow: 0 1px 2px rgba(17,24,39,.04); }
-  @media (max-width: 600px) { main { margin: 20px 12px 32px; padding: 28px 20px; } header.top .bar { padding: 12px 16px; } }
-  h1 {
-    font-size: clamp(20px, 3.4vw, 28px);
-    font-weight: 400; line-height: 1.45;
-    margin-top: 0; letter-spacing: .01em; color: var(--ink);
-  }
-  p.sub {
-    margin-top: 20px; font-size: clamp(15px, 2.2vw, 17px);
-    line-height: 1.65; color: var(--muted);
-  }
-  .rule { width: 72px; height: 3px; background: var(--navy); opacity:.35; margin-top: 48px; }
-  .contact { margin-top: 28px; font-size: 15px; letter-spacing:.02em; }
-  a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(20,40,75,.4); padding-bottom:2px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(20,40,75,.4); padding-bottom:1px; }
   a:hover { border-bottom-color: var(--navy); }
-  #about, #how, #notice { margin-top: 56px; }
-  #about h2, #how h2, #notice h2 {
-    font-size: 13px; font-weight: 400; letter-spacing: .18em;
-    text-transform: uppercase; color: var(--navy); margin-bottom: 18px;
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+
+  /* Header: mark on the left, menu in the middle, the account entry on the right. */
+  header.top { background:#FFFFFF; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  header.top .bar { display:flex; align-items:center; gap:32px; min-height:72px; }
+  .brand { border:0; padding:0; display:block; }
+  .logo { width:170px; color:var(--navy); display:block; }
+  nav.menu { display:flex; gap:28px; margin-left:auto; }
+  nav.menu a { border:0; color:var(--ink); font-size:15px; font-weight:500; padding:6px 0; }
+  nav.menu a:hover { color:var(--navy); box-shadow: inset 0 -2px 0 var(--navy); }
+  /* The web cabinet entry. DISABLED until launch (founder, 27.11.2026): no link, so nobody can
+     start a sign-up from the public site yet. To open it at launch: give the element
+     href="https://app.turvano.com", drop aria-disabled and the "is-off" class, delete .soon.
+     No login form and no "Create account" on this site. */
+  .account { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .signin { display:inline-flex; align-items:center; height:40px; padding:0 20px; border-radius:10px;
+    border:1.5px solid var(--navy); color:var(--navy); font-weight:600; font-size:15px; }
+  .signin.is-off { opacity:.45; cursor:not-allowed; pointer-events:none; }
+  .soon { font-size:11.5px; color:var(--muted); letter-spacing:.02em; }
+
+  /* First screen */
+  .hero { background:#FFFFFF; border-bottom:1px solid var(--line); }
+  .hero .wrap { padding-top:88px; padding-bottom:88px; }
+  .hero h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight:600; line-height:1.15; letter-spacing:-.01em; max-width: 16em; }
+  .hero p.sub { margin-top:24px; font-size: clamp(16px, 1.6vw, 19px); line-height:1.65; color:var(--muted); max-width: 46em; }
+  .cta { margin-top:36px; display:flex; flex-wrap:wrap; align-items:center; gap:20px 28px; }
+  .btn { display:inline-flex; align-items:center; height:52px; padding:0 28px; border-radius:12px; border:0;
+    background:var(--navy); color:#FFFFFF; font-weight:600; font-size:16px; }
+  .btn:hover { background:#0E1D38; }
+  .cta .mail { font-size:15px; }
+
+  /* Sections */
+  section.block { padding: 88px 0; }
+  section.block + section.block { padding-top: 0; }
+  .eyebrow { font-size:14px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--navy); }
+  .card { background:#FFFFFF; border:1px solid var(--line); border-radius:16px; padding:32px; }
+
+  /* How it works: four steps */
+  ol.steps { list-style:none; margin-top:36px; display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; counter-reset: step; }
+  ol.steps li { position:relative; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; padding:28px 24px 26px; counter-increment: step; }
+  ol.steps li::before { content: counter(step); display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%; background:var(--navy); color:#FFFFFF; font-weight:700; font-size:15px; }
+  ol.steps li:not(:last-child)::after { content:""; position:absolute; top:44px; right:-17px; width:14px; height:14px;
+    border-top:2px solid var(--navy); border-right:2px solid var(--navy); transform: rotate(45deg); opacity:.5; }
+  .who { margin-top:16px; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); }
+  ol.steps h3 { margin-top:4px; font-size:18px; line-height:1.3; font-weight:600; }
+  ol.steps p { margin-top:10px; font-size:14.5px; color:var(--muted); line-height:1.6; }
+  .facts { margin-top:28px; display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  .facts p { font-size:15px; line-height:1.7; }
+
+  .who-card { margin-top:28px; max-width: 54em; font-size:17px; line-height:1.7; }
+
+  /* Notice — verbatim, kept as one block */
+  .notice { margin-top:28px; font-size:14px; color:var(--muted); line-height:1.7; max-width: 62em; }
+
+  /* Footer with the company details */
+  footer.site { background:#FFFFFF; border-top:1px solid var(--line); margin-top:24px; }
+  footer.site .wrap { padding-top:56px; padding-bottom:40px; }
+  .foot-grid { display:grid; grid-template-columns: 1.3fr 1fr; gap:40px; }
+  footer.site h2 { font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--navy); margin-bottom:14px; }
+  footer.site p { font-size:14px; line-height:1.7; color:var(--ink); margin-top:8px; }
+  footer.site p.founder { font-size:15.5px; }
+  .social { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .social a { font-size:14px; align-self:flex-start; }
+  .copy { margin-top:44px; padding-top:20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); letter-spacing:.04em; }
+
+  @media (max-width: 960px) {
+    ol.steps { grid-template-columns: 1fr 1fr; }
+    ol.steps li:nth-child(2)::after { display:none; }
   }
-  #about p, #how p, #notice p { font-size: 15px; line-height: 1.7; margin-top: 10px; }
-  #notice p { font-size: 13.5px; color: var(--muted); }
-  #notice { border-top: 1px solid var(--line); padding-top: 28px; }
-  #about p.founder { font-size: 17px; opacity: 1; }
-  #about p.social { margin-top: 18px; letter-spacing: .02em; line-height: 2; }
-  #about p.social a { margin-right: 14px; white-space: nowrap; }
-  footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); letter-spacing:.04em; }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    header.top .bar { flex-wrap:wrap; gap:6px 16px; padding-top:10px; padding-bottom:8px; min-height:0; }
+    .logo { width:132px; }
+    .account { margin-left:auto; }
+    .signin { height:36px; padding:0 14px; font-size:14px; }
+    nav.menu { order:3; width:100%; margin-left:0; gap:22px; overflow-x:auto; }
+    nav.menu a { font-size:14px; white-space:nowrap; padding:8px 0; }
+    html { scroll-padding-top:116px; }
+    .hero .wrap { padding-top:48px; padding-bottom:52px; }
+    section.block { padding:56px 0; }
+    ol.steps, .facts, .foot-grid { grid-template-columns: 1fr; }
+    ol.steps li::after { display:none; }
+    .card { padding:22px; }
+    .btn { width:100%; justify-content:center; }
+  }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="bar">
-  <svg class="logo" viewBox="0 0 574 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TURVANO"><g transform="translate(40,36) scale(1.5625)"><path fill="currentColor" d="M32 7 L56 27 L52 27 L52 55 L12 55 L12 27 L8 27 Z"/><rect x="18" y="33" width="8" height="12" rx="1.5" fill="#B45309"/><rect x="28" y="33" width="8" height="12" rx="1.5" fill="#1D4ED8"/><rect x="38" y="33" width="8" height="12" rx="1.5" fill="#0F766E"/><rect x="18" y="48" width="28" height="2.4" rx="1.2" fill="#FFFFFF"/></g><g fill="currentColor" transform="translate(166,113.0) scale(0.06705539358600583,-0.06705539358600583)"><path transform="translate(0,0)" d="M257 0V578H24V686H615V578H382V0Z"/><path transform="translate(699,0)" d="M375 -12Q281 -12 214.0 18.0Q147 48 112.0 109.5Q77 171 77 262V686H202V264Q202 180 247.0 137.0Q292 94 375 94Q457 94 503.5 137.0Q550 180 550 264V686H675V262Q675 171 639.0 109.5Q603 48 536.5 18.0Q470 -12 375 -12Z"/><path transform="translate(1510,0)" d="M81 0V686H463Q537 686 586.0 660.0Q635 634 659.5 586.5Q684 539 684 475Q684 408 653.5 356.5Q623 305 564 279L707 0H570L442 258H206V0ZM206 363H450Q501 363 529.0 393.0Q557 423 557 475Q557 509 544.5 532.0Q532 555 508.5 567.0Q485 579 450 579H206Z"/><path transform="translate(2313,0)" d="M272 0 11 686H147L315 220Q320 208 325.5 192.0Q331 176 336.5 162.0Q342 148 345 137H351Q355 147 359.5 161.0Q364 175 369.5 190.0Q375 205 380 219L548 686H678L417 0Z"/><path transform="translate(3062,0)" d="M8 0 285 686H441L719 0H584L525 150H195L137 0ZM236 255H483L409 445Q405 455 399.0 471.5Q393 488 386.5 507.0Q380 526 373.5 545.0Q367 564 363 578H357Q350 558 341.0 532.0Q332 506 323.5 482.5Q315 459 310 445Z"/><path transform="translate(3849,0)" d="M81 0V686H200L512 276Q518 269 526.5 257.5Q535 246 542.5 234.5Q550 223 554 215H560Q559 231 559.0 246.5Q559 262 559 276V686H679V0H562L249 414Q239 428 225.5 447.5Q212 467 206 476H201Q201 463 201.0 446.5Q201 430 201 413V0Z"/><path transform="translate(4669,0)" d="M406 -12Q295 -12 215.0 27.0Q135 66 92.0 145.0Q49 224 49 343Q49 463 92.0 541.5Q135 620 215.0 659.0Q295 698 406 698Q517 698 597.0 659.0Q677 620 719.5 541.5Q762 463 762 343Q762 224 719.5 145.0Q677 66 597.0 27.0Q517 -12 406 -12ZM406 94Q460 94 502.0 109.0Q544 124 573.5 153.5Q603 183 618.5 227.5Q634 272 634 331V353Q634 413 618.5 458.0Q603 503 573.5 532.5Q544 562 502.0 577.0Q460 592 406 592Q352 592 309.5 577.0Q267 562 237.5 532.5Q208 503 193.0 458.0Q178 413 178 353V331Q178 272 193.0 227.5Q208 183 237.5 153.5Q267 124 309.5 109.0Q352 94 406 94Z"/></g></svg>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="TURVANO home"><svg class="logo" viewBox="0 0 574 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TURVANO"><g transform="translate(40,36) scale(1.5625)"><path fill="currentColor" d="M32 7 L56 27 L52 27 L52 55 L12 55 L12 27 L8 27 Z"/><rect x="18" y="33" width="8" height="12" rx="1.5" fill="#B45309"/><rect x="28" y="33" width="8" height="12" rx="1.5" fill="#1D4ED8"/><rect x="38" y="33" width="8" height="12" rx="1.5" fill="#0F766E"/><rect x="18" y="48" width="28" height="2.4" rx="1.2" fill="#FFFFFF"/></g><g fill="currentColor" transform="translate(166,113.0) scale(0.06705539358600583,-0.06705539358600583)"><path transform="translate(0,0)" d="M257 0V578H24V686H615V578H382V0Z"/><path transform="translate(699,0)" d="M375 -12Q281 -12 214.0 18.0Q147 48 112.0 109.5Q77 171 77 262V686H202V264Q202 180 247.0 137.0Q292 94 375 94Q457 94 503.5 137.0Q550 180 550 264V686H675V262Q675 171 639.0 109.5Q603 48 536.5 18.0Q470 -12 375 -12Z"/><path transform="translate(1510,0)" d="M81 0V686H463Q537 686 586.0 660.0Q635 634 659.5 586.5Q684 539 684 475Q684 408 653.5 356.5Q623 305 564 279L707 0H570L442 258H206V0ZM206 363H450Q501 363 529.0 393.0Q557 423 557 475Q557 509 544.5 532.0Q532 555 508.5 567.0Q485 579 450 579H206Z"/><path transform="translate(2313,0)" d="M272 0 11 686H147L315 220Q320 208 325.5 192.0Q331 176 336.5 162.0Q342 148 345 137H351Q355 147 359.5 161.0Q364 175 369.5 190.0Q375 205 380 219L548 686H678L417 0Z"/><path transform="translate(3062,0)" d="M8 0 285 686H441L719 0H584L525 150H195L137 0ZM236 255H483L409 445Q405 455 399.0 471.5Q393 488 386.5 507.0Q380 526 373.5 545.0Q367 564 363 578H357Q350 558 341.0 532.0Q332 506 323.5 482.5Q315 459 310 445Z"/><path transform="translate(3849,0)" d="M81 0V686H200L512 276Q518 269 526.5 257.5Q535 246 542.5 234.5Q550 223 554 215H560Q559 231 559.0 246.5Q559 262 559 276V686H679V0H562L249 414Q239 428 225.5 447.5Q212 467 206 476H201Q201 463 201.0 446.5Q201 430 201 413V0Z"/><path transform="translate(4669,0)" d="M406 -12Q295 -12 215.0 27.0Q135 66 92.0 145.0Q49 224 49 343Q49 463 92.0 541.5Q135 620 215.0 659.0Q295 698 406 698Q517 698 597.0 659.0Q677 620 719.5 541.5Q762 463 762 343Q762 224 719.5 145.0Q677 66 597.0 27.0Q517 -12 406 -12ZM406 94Q460 94 502.0 109.0Q544 124 573.5 153.5Q603 183 618.5 227.5Q634 272 634 331V353Q634 413 618.5 458.0Q603 503 573.5 532.5Q544 562 502.0 577.0Q460 592 406 592Q352 592 309.5 577.0Q267 562 237.5 532.5Q208 503 193.0 458.0Q178 413 178 353V331Q178 272 193.0 227.5Q208 183 237.5 153.5Q267 124 309.5 109.0Q352 94 406 94Z"/></g></svg></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#who">Who it is for</a>
+      <a href="#about">About</a>
+    </nav>
     <div class="account">
       <a class="signin is-off" role="link" aria-disabled="true" tabindex="-1">Sign in</a>
       <span class="soon">Opens at launch</span>
     </div>
   </div>
 </header>
-<main>
-  <h1>Construction draw verification software for private lenders.</h1>
-  <p class="sub">Software that lenders use to review renovation evidence against the scope of work. Contractors capture photo evidence in a mobile app; a reviewer records a finding for each line item of the declared scope; the lender receives a review report. Funding decisions stay with the lender.</p>
-  <div class="rule"></div>
-  <p class="contact"><a href="mailto:hello@turvano.com">hello@turvano.com</a></p>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <p><strong>Who it is for.</strong> TURVANO is offered to lenders and financial institutions only. It is not offered to the general public, including buyers or sellers of real estate.</p>
-    <p><strong>Evidence.</strong> Contractors capture BEFORE / DURING / AFTER photo evidence of renovation work items, tied to the declared scope of work. The mobile app works offline on site and sends records when connectivity returns.</p>
-    <p><strong>Integrity.</strong> Every evidence record is confirmed by the server with a SHA-256 fingerprint; evidence is tamper-evident within TURVANO&rsquo;s trust boundary. In the mobile app, photos are stripped of EXIF metadata before upload; location is attached only when the person switches it on for that photo.</p>
-    <p><strong>Review.</strong> A reviewer checks the captured evidence against the declared scope of work and records a finding for each line item. The review report is delivered as a PDF with per-photo fingerprints and the limits of the report stated on the document.</p>
-    <p><strong>Status.</strong> Pre-launch. The Android app and web cabinet are in device testing ahead of the first US pilots.</p>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Construction draw verification software for private lenders.</h1>
+      <p class="sub">Software that lenders use to review renovation evidence against the scope of work. Contractors capture photo evidence in a mobile app; a reviewer records a finding for each line item of the declared scope; the lender receives a review report. Funding decisions stay with the lender.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@turvano.com?subject=Request%20a%20pilot">Request a pilot</a>
+        <a class="mail" href="mailto:hello@turvano.com">hello@turvano.com</a>
+      </div>
+    </div>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>TURVANO is developed by <strong>Turvano, Inc.</strong>, a Delaware corporation (File No. 10703472) incorporated in July 2026.</p>
-    <p class="founder"><strong>Founder &amp; CEO: Aleksei Ivanov</strong></p>
-    <p>Business address: 4131 N Central Expressway, Suite 900, Dallas, TX 75204, United States.</p>
-    <p>Software development is carried out by the company's development center, LLC "Turvano" (Bishkek, Kyrgyzstan).</p>
-    <p>TURVANO is a trademark of Turvano, Inc. (USPTO Serial No. 50071427).</p>
-    <p>TURVANO is not affiliated with any sportswear, apparel or football-related business operating under a similar name.</p>
-    <p class="social">
-      <a href="https://www.linkedin.com/company/turvano" rel="me">LinkedIn (Company)</a>
-      <a href="https://www.linkedin.com/in/alekseiivanov/" rel="me">LinkedIn (Founder)</a>
-      <a href="https://x.com/turvanoinc" rel="me">X</a>
-      <a href="https://www.instagram.com/turvanohq" rel="me">Instagram</a>
-      <a href="https://www.facebook.com/turvanohq" rel="me">Facebook</a>
-    </p>
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2 class="eyebrow">How it works</h2>
+      <ol class="steps">
+        <li>
+          <p class="who">Lender</p>
+          <h3>Creates a case</h3>
+          <p>Software that lenders use to review renovation evidence against the scope of work.</p>
+        </li>
+        <li>
+          <p class="who">Contractor</p>
+          <h3>Captures in the mobile app</h3>
+          <p>Contractors capture BEFORE / DURING / AFTER photo evidence of renovation work items, tied to the declared scope of work. The mobile app works offline on site and sends records when connectivity returns.</p>
+        </li>
+        <li>
+          <p class="who">Reviewer</p>
+          <h3>Records a finding for each line item</h3>
+          <p>A reviewer checks the captured evidence against the declared scope of work and records a finding for each line item.</p>
+        </li>
+        <li>
+          <p class="who">Lender</p>
+          <h3>Receives the review report</h3>
+          <p>The review report is delivered as a PDF with per-photo fingerprints and the limits of the report stated on the document. Funding decisions stay with the lender.</p>
+        </li>
+      </ol>
+      <div class="facts">
+        <p class="card"><strong>Integrity.</strong> Every evidence record is confirmed by the server with a SHA-256 fingerprint; evidence is tamper-evident within TURVANO&rsquo;s trust boundary. In the mobile app, photos are stripped of EXIF metadata before upload; location is attached only when the person switches it on for that photo.</p>
+        <p class="card"><strong>Status.</strong> Pre-launch. The Android app and web cabinet are in device testing ahead of the first US pilots.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="notice">
-    <h2>Notice</h2>
-    <p>TURVANO is software for lender-engaged review of renovation evidence against a scope of work. Turvano, Inc. is not a real estate inspector, does not offer inspection services, and is not licensed by the State of Texas under Texas Occupations Code Chapter 1102. Turvano does not opine on property condition or value, does not estimate percentage of completion, and does not decide whether funds are released. All funding decisions remain with the lender.</p>
+  <section class="block" id="who">
+    <div class="wrap">
+      <h2 class="eyebrow">Who it is for</h2>
+      <p class="card who-card">TURVANO is offered to lenders and financial institutions only. It is not offered to the general public, including buyers or sellers of real estate.</p>
+    </div>
   </section>
 
-  <footer>&copy; 2026 Turvano, Inc. &middot; 4131 N Central Expressway, Suite 900, Dallas, TX 75204 &middot; turvano.com</footer>
+  <section class="block" id="notice">
+    <div class="wrap">
+      <h2 class="eyebrow">Notice</h2>
+      <p class="card notice">TURVANO is software for lender-engaged review of renovation evidence against a scope of work. Turvano, Inc. is not a real estate inspector, does not offer inspection services, and is not licensed by the State of Texas under Texas Occupations Code Chapter 1102. Turvano does not opine on property condition or value, does not estimate percentage of completion, and does not decide whether funds are released. All funding decisions remain with the lender.</p>
+    </div>
+  </section>
 </main>
+
+<footer class="site" id="about">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>About</h2>
+        <p>TURVANO is developed by <strong>Turvano, Inc.</strong>, a Delaware corporation (File No. 10703472) incorporated in July 2026.</p>
+        <p class="founder"><strong>Founder &amp; CEO: Aleksei Ivanov</strong></p>
+        <p>Business address: 4131 N Central Expressway, Suite 900, Dallas, TX 75204, United States.</p>
+        <p>Software development is carried out by the company's development center, LLC "Turvano" (Bishkek, Kyrgyzstan).</p>
+        <p>TURVANO is a trademark of Turvano, Inc. (USPTO Serial No. 50071427).</p>
+        <p>TURVANO is not affiliated with any sportswear, apparel or football-related business operating under a similar name.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:hello@turvano.com">hello@turvano.com</a></p>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/turvano" rel="me">LinkedIn (Company)</a>
+          <a href="https://www.linkedin.com/in/alekseiivanov/" rel="me">LinkedIn (Founder)</a>
+          <a href="https://x.com/turvanoinc" rel="me">X</a>
+          <a href="https://www.instagram.com/turvanohq" rel="me">Instagram</a>
+          <a href="https://www.facebook.com/turvanohq" rel="me">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Turvano, Inc. &middot; 4131 N Central Expressway, Suite 900, Dallas, TX 75204 &middot; turvano.com</p>
+  </div>
+</footer>
 </body>
 </html>
